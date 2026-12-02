@@ -1,4 +1,4 @@
-ENV["RAILS_ENV"] ||= "test"
+Rails.application.credentials.dig(:rails, :env) ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 
