@@ -1,0 +1,81 @@
+<div class="min-h-screen bg-gray-50">
+  <div class="mx-auto max-w-2xl px-4 py-6 sm:px-6 lg:px-8">
+    <%= link_to "← Back to Users", admin_users_path, class: "text-indigo-600 hover:text-indigo-900 mb-6 inline-block" %>
+
+    <div class="overflow-hidden bg-white shadow sm:rounded-lg">
+      <div class="border-b border-gray-200 bg-white px-4 py-5 sm:px-6">
+        <h1 class="text-2xl font-bold text-gray-900"><%= @user.full_name %></h1>
+        <p class="mt-1 text-sm text-gray-600"><%= @user.email %></p>
+      </div>
+
+      <div class="px-4 py-5 sm:p-6">
+        <!-- User Information -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <label class="text-sm font-medium text-gray-500">First Name</label>
+            <p class="mt-1 text-lg text-gray-900"><%= @user.first_name %></p>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-500">Last Name</label>
+            <p class="mt-1 text-lg text-gray-900"><%= @user.last_name %></p>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-500">Email</label>
+            <p class="mt-1 text-lg text-gray-900"><%= @user.email %></p>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-500">Phone</label>
+            <p class="mt-1 text-lg text-gray-900"><%= @user.phone || "—" %></p>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-500">Role</label>
+            <p class="mt-1">
+              <%= display_formatted_user_roles(@user.roles) %>
+            </p>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-500">Verified</label>
+            <p class="mt-1">
+              <% if @user.verified? %>
+                <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
+                  Yes
+                </span>
+              <% else %>
+                <span class="inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800">
+                  No
+                </span>
+              <% end %>
+            </p>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-500">Active</label>
+            <p class="mt-1">
+              <% if @user.active? %>
+                <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
+                  Yes
+                </span>
+              <% else %>
+                <span class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800">
+                  No
+                </span>
+              <% end %>
+            </p>
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-500">Joined</label>
+            <p class="mt-1 text-lg text-gray-900"><%= @user.created_at.strftime('%B %d, %Y') %></p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-8 flex gap-3 border-t border-gray-200 pt-6">
+          <%= link_to "Edit", edit_admin_user_path(@user), class: "inline-flex items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700" %>
+          <% if @user.active? %>
+            <%= link_to "Deactivate", deactivate_admin_user_path(@user), method: :patch, data: { confirm: "Are you sure?" }, class: "inline-flex items-center justify-center rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700" %>
+          <% end %>
+          <%= link_to "Delete", admin_user_path(@user), method: :delete, data: { confirm: "Are you sure?" }, class: "inline-flex items-center justify-center rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

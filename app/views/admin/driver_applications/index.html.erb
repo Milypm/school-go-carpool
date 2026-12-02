@@ -1,0 +1,83 @@
+<div class="max-w-6xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Driver Applications</h1>
+
+  <!-- Pending Applications -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Pending Applications (<%= @pending_applications.count %>)</h2>
+    
+    <% if @pending_applications.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <% @pending_applications.each do |application| %>
+          <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-yellow-400">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900"><%= application.user.full_name %></h3>
+                <p class="text-sm text-gray-600"><%= application.user.email %></p>
+              </div>
+              <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-semibold rounded-full">Pending</span>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-4">
+              <strong>Submitted:</strong> <%= time_ago_in_words(application.created_at) %> ago
+            </p>
+
+            <% if application.personal_details.present? %>
+              <div class="mb-4 p-3 bg-gray-50 rounded">
+                <p class="text-sm text-gray-700"><strong>Details:</strong></p>
+                <p class="text-sm text-gray-600"><%= truncate(application.personal_details, length: 150) %></p>
+              </div>
+            <% end %>
+
+            <div class="flex gap-2 mb-4">
+              <% if application.personal_id_document.attached? %>
+                <%= link_to "View ID", rails_blob_path(application.personal_id_document, disposition: "inline"), target: "_blank", class: "text-sm text-indigo-600 hover:text-indigo-700" %>
+              <% end %>
+              <% if application.driver_license_document.attached? %>
+                <%= link_to "View License", rails_blob_path(application.driver_license_document, disposition: "inline"), target: "_blank", class: "text-sm text-indigo-600 hover:text-indigo-700" %>
+              <% end %>
+            </div>
+
+            <div class="flex gap-2">
+              <%= link_to "Review", admin_driver_application_path(application), class: "flex-1 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded transition duration-200" %>
+              <%= link_to "Approve", approve_admin_driver_application_path(application), method: :patch, data: { confirm: "Approve this application?" }, class: "flex-1 px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded transition duration-200" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">No pending applications.</p>
+    <% end %>
+  </div>
+
+  <!-- Approved Applications -->
+  <div>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Approved Applications (<%= @approved_applications.count %>)</h2>
+    
+    <% if @approved_applications.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <% @approved_applications.each do |application| %>
+          <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-400">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900"><%= application.user.full_name %></h3>
+                <p class="text-sm text-gray-600"><%= application.user.email %></p>
+              </div>
+              <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Approved</span>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-2">
+              <strong>Approved:</strong> <%= time_ago_in_words(application.updated_at) %> ago
+            </p>
+            <p class="text-sm text-gray-600 mb-4">
+              <strong>Status:</strong> Active Driver
+            </p>
+
+            <%= link_to "View Details", admin_driver_application_path(application), class: "px-3 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-medium rounded transition duration-200 inline-block" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">No approved applications.</p>
+    <% end %>
+  </div>
+</div>

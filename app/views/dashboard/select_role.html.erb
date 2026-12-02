@@ -1,0 +1,37 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="w-full max-w-md bg-white rounded-lg shadow-md p-8">
+    <h2 class="text-3xl font-bold text-gray-900 mb-2 text-center">Choose Your Role</h2>
+    <p class="text-center text-gray-600 mb-6">"You have access to multiple roles. Please select how you'd like to proceed.</p>
+
+    <div class="space-y-4">
+      <% @available_roles.each do |role| %>
+        <form method="post" action="<%= set_role_path %>" class="w-full">
+          <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+          <%= hidden_field_tag :role, role %>
+          
+          <button type="submit" class="w-full flex items-center p-4 border-2 border-gray-300 rounded-lg hover:border-indigo-500 hover:bg-indigo-50 transition duration-200">
+            <div class="flex-1 text-left">
+              <h3 class="text-lg font-semibold text-gray-900 capitalize">
+                <%= role %>
+              </h3>
+              <p class="text-sm text-gray-600">
+                <% if role == 'rider' %>
+                  Book rides and request transportation
+                <% elsif role == 'driver' %>
+                  Offer rides and manage trips
+                <% end %>
+              </p>
+            </div>
+            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+      <% end %>
+    </div>
+
+    <div class="mt-6 text-center text-sm text-gray-500">
+      You can always switch roles from the settings menu.
+    </div>
+  </div>
+</div>

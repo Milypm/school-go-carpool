@@ -1,0 +1,88 @@
+<div class="min-h-screen bg-gray-50">
+  <div class="mx-auto max-w-2xl px-4 py-6 sm:px-6 lg:px-8">
+    <%= link_to "← Back", admin_user_path(@user), class: "text-indigo-600 hover:text-indigo-900 mb-6 inline-block" %>
+
+    <div class="overflow-hidden bg-white shadow sm:rounded-lg">
+      <div class="border-b border-gray-200 bg-white px-4 py-5 sm:px-6">
+        <h1 class="text-2xl font-bold text-gray-900">Edit User</h1>
+        <p class="mt-1 text-sm text-gray-600"><%= @user.email %></p>
+      </div>
+
+      <div class="px-4 py-5 sm:p-6">
+        <%= form_with(model: @user, url: edit_admin_user_path(@user), local: true, class: "space-y-6") do |form| %>
+          <% if @user.errors.any? %>
+            <div class="rounded-md bg-red-50 p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-red-800">
+                    <%= pluralize(@user.errors.count, 'error') %> prohibited this user from being saved:
+                  </h3>
+                  <ul class="mt-2 list-inside list-disc space-y-1 text-sm text-red-700">
+                    <% @user.errors.full_messages.each do |message| %>
+                      <li><%= message %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <!-- First Name -->
+            <div>
+              <%= form.label :first_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
+              <%= form.text_field :first_name, class: "mt-2 block w-full rounded-md border-0 px-3 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+            </div>
+
+            <!-- Last Name -->
+            <div>
+              <%= form.label :last_name, class: "block text-sm font-medium leading-6 text-gray-900" %>
+              <%= form.text_field :last_name, class: "mt-2 block w-full rounded-md border-0 px-3 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <%= form.label :phone, class: "block text-sm font-medium leading-6 text-gray-900" %>
+              <%= form.telephone_field :phone, class: "mt-2 block w-full rounded-md border-0 px-3 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+            </div>
+
+            <!-- Role -->
+            <div>
+              <%= form.label :role, class: "block text-sm font-medium leading-6 text-gray-900" %>
+              <%= form.select :role, ['admin', 'driver', 'rider'], {}, class: "mt-2 block w-full rounded-md border-0 px-3 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+            </div>
+
+            <!-- Verified -->
+            <div class="flex items-center border border-alert">
+              <%= form.label :verified, class: "block text-sm font-medium leading-6 text-gray-900" %>
+              <div class="mt-2 flex items-center gap-2 border border-danger">
+                <%= form.checkbox :verified %>
+                <span class="text-sm text-gray-500 border border-dark">Mark as verified</span>
+              </div>
+            </div>
+
+            <!-- Active -->
+            <div class="flex items-center">
+              <%= form.label :active, class: "block text-sm font-medium leading-6 text-gray-900" %>
+              <div class="mt-2 flex items-center gap-2">
+                <%= form.checkbox :active %>
+                <span class="text-sm text-gray-500">User is active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="flex gap-3 border-t border-gray-200 pt-6">
+            <%= form.submit "Update User", class: "inline-flex items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700" %>
+            <%= link_to "Cancel", admin_user_path(@user), class: "inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
