@@ -54,6 +54,10 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  # Preview emails in development [https://github.com/ryanb/letter_opener]
+  gem "letter_opener", "~> 1.10"
+  # Web UI for letter_opener [https://github.com/fgrehm/letter_opener_web]
+  gem "letter_opener_web", "~> 2.0"
 end
 
 group :test do
@@ -61,3 +65,11 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "devise", "~> 4.9"
+gem "pundit", "~> 2.3"
+gem "h3", "~> 3.7"
+gem "tailwindcss-rails", "~> 4.4"
+gem "omniauth", "~> 2.1"
+gem "omniauth-rails_csrf_protection", "~> 1.0"
+gem "omniauth-google-oauth2", "~> 1.1"

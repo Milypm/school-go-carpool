@@ -19,19 +19,12 @@ default: &default
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
-
 development:
   <<: *default
-  database: she_drive_development
-
-  # The specified database role being used to connect to PostgreSQL.
-  # To create additional roles in PostgreSQL see `$ createuser --help`.
-  # When left blank, PostgreSQL will use the default role. This is
-  # the same name as the operating system user running Rails.
-  #username: she_drive
-
-  # The password associated with the PostgreSQL role (username).
-  #password:
+  database: schoolGo_development
+  username: postgres
+  password: <%= Rails.application.credentials.dig(:database, :local_password) %>
+  host: localhost
 
   # Connect on a TCP socket. Omitted by default since the client uses a
   # domain socket that doesn't need configuration. Windows does not have
@@ -56,7 +49,10 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: she_drive_test
+  database: schoolGo_test
+  username: postgres
+  password: <%= Rails.application.credentials.dig(:database, :local_password) %>
+  host: localhost
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -81,18 +77,19 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: she_drive_production
-    username: she_drive
-    password: <%= ENV["SHE_DRIVE_DATABASE_PASSWORD"] %>
+    database: schoolGo_production
+    username: schoolGo
+    password: <%= Rails.application.credentials.dig(:database, :password) %>
+    # password: ENV["SCHOOLGO_DATABASE_PASSWORD"]
   cache:
     <<: *primary_production
-    database: she_drive_production_cache
+    database: schoolGo_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: she_drive_production_queue
+    database: schoolGo_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: she_drive_production_cable
+    database: schoolGo_production_cable
     migrations_paths: db/cable_migrate
